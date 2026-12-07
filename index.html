@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>O Monstro da Poluição</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button id="mute" aria-label="Ligar ou desligar o som" title="Som (tecla M)">🔊</button>
+<main id="app">
+  <canvas id="c" width="800" height="450" aria-label="Área do jogo"></canvas>
+  <div id="hud" hidden>
+    <span id="hf"></span>
+    <span class="ic"><img src="img/moeda.png" alt="Pontos"><b id="hp">0</b></span>
+    <span class="ic"><img src="img/coracao.png" alt="Vidas"><b id="hl">×3</b></span>
+    <span class="ic" id="hrw"><img id="hri" src="img/recicla.png" alt="Restantes"><b id="hr">0</b></span>
+    <div id="bar" hidden><i id="barf"></i></div>
+    <button id="hm" title="Voltar ao menu">☰ Menu</button>
+  </div>
+  <div id="toast"><img src="img/g4.png" alt=""><span id="tt"></span></div>
+</main>
+<div id="joy"><b id="knob"></b></div>
+<div id="arms"><button class="wb" title="Raio da Reciclagem (1)"><img src="img/recicla.png" alt="Raio da Reciclagem"></button><button class="wb" title="Jato d'água (2)"><img src="img/gota.png" alt="Jato d'água"></button><button class="wb" title="Semente explosiva (3)"><img src="img/muda1.png" alt="Semente explosiva"></button></div>
+<button id="fire" aria-label="Atirar">◉</button>
+
+<section id="menu" class="scr on"><div class="card">
+  <div class="duo"><img class="her" src="img/h0_0.png" alt="Herói"><img class="mon" src="img/m0.png" alt="Monstro da Poluição"></div>
+  <h1>O Monstro<br>da Poluição</h1>
+  <p class="sub">Em Terra Verde, o lixo criou um monstro. Recupere a cidade, o rio e a floresta para enfraquecê-lo.</p>
+  <button class="btn" id="bPlay">▶ Jogar</button>
+  <button class="btn alt" data-go="how">❓ Como jogar</button>
+  <button class="btn or" data-go="fases">🗺️ Fases do jogo</button>
+</div></section>
+
+<section id="how" class="scr"><div class="card">
+  <h2>Como jogar</h2>
+  <div class="cols">
+    <div class="pan"><h3>📱 No celular</h3>
+      <p>Use o <b>analógico</b> (círculo no canto inferior esquerdo) para andar em qualquer direção.</p>
+      <p>Toque no botão <b>◉</b> (ou 🎣 no rio) para atirar e pescar. Na batalha final, toque na tela para mirar. Jogue com o celular na horizontal.</p></div>
+    <div class="pan"><h3>💻 No computador</h3>
+      <p>Use as setas <b>↑ ↓ ← →</b> ou as teclas <b>W A S D</b> para andar.</p>
+      <p>Aperte <b>ESPAÇO</b> para atirar e pescar, use o <b>mouse</b> para mirar e as teclas <b>1, 2 e 3</b> para trocar de arma.</p></div>
+    <div class="pan"><h3>🎯 Objetivo</h3>
+      <p>Complete as missões de cada fase. A fada aparece no cenário e dá dicas quando você chega perto. Cada batida em um inimigo tira 1 das 3 vidas.</p>
+      <p>As armas conquistadas nas fases serão usadas contra o monstro.</p></div>
+  </div>
+  <button class="btn or" data-go="menu">Voltar</button>
+</div></section>
+
+<section id="fases" class="scr"><div class="card">
+  <h2>As fases do jogo</h2>
+  <ul class="fl">
+    <li><span>🏙️</span><div><b>Fase 1: Cidade poluída</b><br>Separe o lixo nas lixeiras certas (coleta seletiva) e ganhe o Raio da Reciclagem.</div></li>
+    <li><span>🌊</span><div><b>Fase 2: Rio contaminado</b><br>Reme de canoa e pesque o lixo com a mira, sem machucar os peixes.</div></li>
+    <li><span>🌳</span><div><b>Fase 3: Floresta degradada</b><br>Plante 5 árvores nos canteiros e proteja-se dos sacos de lixo.</div></li>
+    <li><span>👹</span><div><b>Fase final: Arena do Monstro</b><br>Mire, atire com suas 3 armas e desvie do lixo para derrotar o monstro.</div></li>
+    <li><span>📝</span><div><b>Quiz final</b><br>Perguntas sobre tudo o que você viveu nas fases.</div></li>
+  </ul>
+  <button class="btn or" data-go="menu">Voltar</button>
+</div></section>
+
+<section id="box" class="scr"><div class="card">
+  <div class="dlg"><img id="pic" alt=""><div class="txt"><h2 id="bt"></h2><p id="bp" class="q"></p></div></div><div id="bo"></div><p id="bf"></p>
+</div></section>
+
+<section id="credits" class="scr"><div class="card">
+  <img class="mon" src="img/globo.png" alt="Planeta Terra">
+  <h2>Créditos</h2>
+  <p class="sub">O Monstro da Poluição, jogo educativo sobre sustentabilidade</p>
+  <div class="pan cr">
+    <p><b>Escola:</b> E.E Raul Soares</p>
+    <p><b>Aluna:</b> Sofhia Viera Padre dos Santos</p>
+    <p><b>Turma:</b> 2°1</p>
+  </div>
+  <p class="sub">Pequenas atitudes podem gerar grandes mudanças. Cuidar do planeta é responsabilidade de todos.</p>
+  <button class="btn" id="bAgain">🔁 Jogar novamente</button>
+  <button class="btn or" data-go="menu">Menu inicial</button>
+</div></section>
+<script src="audio.js"></script>
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
